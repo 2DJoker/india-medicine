@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-label="BBC News logo">
+  <rect width="240" height="140" rx="18" fill="#f8fafc"/>
+  <g>
+    <rect x="28" y="36" width="38" height="38" fill="#111827" rx="4"/>
+    <rect x="70" y="36" width="38" height="38" fill="#111827" rx="4"/>
+    <rect x="112" y="36" width="38" height="38" fill="#111827" rx="4"/>
+    <text x="47" y="62" fill="#fff" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700">B</text>
+    <text x="89" y="62" fill="#fff" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700">B</text>
+    <text x="131" y="62" fill="#fff" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700">C</text>
+  </g>
+  <rect x="28" y="82" width="122" height="10" fill="#b91c1c" rx="5"/>
+  <text x="164" y="63" fill="#0f172a" font-size="26" font-family="Arial, Helvetica, sans-serif" font-weight="700">NEWS</text>
+</svg>

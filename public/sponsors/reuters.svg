@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-label="Reuters logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#ffe7c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="140" rx="18" fill="url(#bg)"/>
+  <g fill="#f97316">
+    <circle cx="46" cy="38" r="4"/><circle cx="60" cy="38" r="4"/><circle cx="74" cy="38" r="4"/>
+    <circle cx="46" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="74" cy="52" r="4"/>
+    <circle cx="46" cy="66" r="4"/><circle cx="60" cy="66" r="4"/><circle cx="74" cy="66" r="4"/>
+  </g>
+  <text x="94" y="58" fill="#111827" font-size="28" font-family="Arial, Helvetica, sans-serif" font-weight="700">Reuters</text>
+  <text x="94" y="84" fill="#334155" font-size="13" font-family="Arial, Helvetica, sans-serif">Media Partner</text>
+</svg>
