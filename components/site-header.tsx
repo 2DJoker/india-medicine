@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Locale = "ru" | "en";
 
@@ -33,9 +33,45 @@ export function SiteHeader({
   langEnLabel: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastY;
+
+      if (open) {
+        setHidden(false);
+        lastY = currentY;
+        return;
+      }
+
+      if (currentY < 24) {
+        setHidden(false);
+      } else if (delta > 8) {
+        setHidden(true);
+      } else if (delta < -6) {
+        setHidden(false);
+      }
+
+      lastY = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => {
+      document.body.classList.remove("menu-open");
+    };
+  }, [open]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${hidden ? "header-hidden" : ""}`}>
       <div className="header-wrap">
         <div className="header-top">
           <div className="header-brand">
@@ -65,13 +101,17 @@ export function SiteHeader({
             </div>
 
             <button
-              className="mobile-menu-btn"
+              className={`mobile-menu-btn ${open ? "open" : ""}`}
               type="button"
               aria-expanded={open}
               aria-controls="main-navigation"
+              aria-label={open ? closeLabel : menuLabel}
               onClick={() => setOpen((prev) => !prev)}
             >
-              {open ? closeLabel : menuLabel}
+              <span className="burger-line" />
+              <span className="burger-line" />
+              <span className="burger-line" />
+              <span className="sr-only">{open ? closeLabel : menuLabel}</span>
             </button>
           </div>
         </div>
@@ -88,6 +128,12 @@ export function SiteHeader({
           ))}
         </nav>
       </div>
+      <button
+        type="button"
+        className={`mobile-nav-overlay ${open ? "open" : ""}`}
+        aria-label={closeLabel}
+        onClick={() => setOpen(false)}
+      />
     </header>
   );
 }

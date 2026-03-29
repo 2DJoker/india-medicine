@@ -1,31 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ChatWidget } from "@/components/chat-widget";
 import { ForumCountdown } from "@/components/forum-countdown";
-import { NewsCarousel } from "@/components/news-carousel";
 import { SiteHeader } from "@/components/site-header";
 import {
-  bricsCountries,
-  bricsCountriesRu,
   conferenceEn,
   conferenceRu,
   forumInfo,
   forumInfoRu,
-  goals,
-  goalsRu,
-  keyTopics,
-  keyTopicsRu,
-  news,
-  newsRu,
   organizingCommittee,
   organizingCommitteeRu,
-  participants,
-  participantsRu,
-  pillars,
-  pillarsRu,
   sponsors,
   venues,
   venuesRu
@@ -35,26 +21,22 @@ type Locale = "ru" | "en";
 
 const navByLocale: Record<Locale, { href: string; label: string }[]> = {
   en: [
-    { href: "#history", label: "History" },
-    { href: "#conference", label: "Conference" },
-    { href: "#participants", label: "For participants" },
+    { href: "#about", label: "Conference" },
+    { href: "#conference", label: "About" },
     { href: "#committee", label: "Organizing Committee" },
-    { href: "#registration", label: "Registration" },
-    { href: "#speakers", label: "Speakers" },
     { href: "#program", label: "Program" },
-    { href: "#about", label: "About Forum" },
-    { href: "/articles/cv-chandy-oommen", label: "Chandy Oommen CV" }
+    { href: "#organizers", label: "Organizers" },
+    { href: "#partners", label: "Partners" },
+    { href: "#contacts", label: "Contacts" }
   ],
   ru: [
-    { href: "#history", label: "История" },
-    { href: "#conference", label: "Конференция" },
-    { href: "#participants", label: "Участникам" },
+    { href: "#about", label: "Конференция" },
+    { href: "#conference", label: "О конференции" },
     { href: "#committee", label: "Оргкомитет" },
-    { href: "#registration", label: "Регистрация" },
-    { href: "#speakers", label: "Спикеры" },
     { href: "#program", label: "Программа" },
-    { href: "#about", label: "О форуме" },
-    { href: "/articles/cv-chandy-oommen", label: "CV Chandy Oommen" }
+    { href: "#organizers", label: "Организаторы" },
+    { href: "#partners", label: "Партнеры" },
+    { href: "#contacts", label: "Контакты" }
   ]
 };
 
@@ -65,41 +47,31 @@ const ui = {
     close: "Close",
     langRu: "Русский",
     langEn: "English",
-    heroKicker: "II BRICS India Forum",
-    heroIntro:
-      "Join the international dialogue on preventive and traditional medicine with representatives of BRICS countries, experts, diplomats, and business leaders.",
-    location: "Venue",
-    learnMore: "Conference Program",
+    heroCta:
+      "A contribution to the future of human health starts here. Join us!",
+    learnMore: "About Conference",
     officialPortal: "Official BRICS Portal",
-    forumOverview: "Forum Overview",
-    conferenceSection: "International Conference",
-    conferenceAbout: "About the Conference",
-    conferenceGoals: "Goals",
-    conferenceProgram: "Key Themes and Program",
-    conferenceOpportunities: "Opportunities",
-    conferenceOrganizers: "Organizers",
-    whenLabel: "When",
-    whereLabel: "Where",
-    formatLabel: "Format",
-    latestNews: "Latest News",
-    galleryTitle: "Forum Photo Highlights",
-    gallerySubtitle:
-      "Selected visuals from the project media folder used for the website design and presentation.",
-    profileCardTitle: "Featured Profile",
-    profileCardText:
-      "Read the full profile and professional background of Chandy Oommen in a dedicated article page.",
-    profileButton: "Open Chandy Oommen CV",
-    prevNews: "Prev",
-    nextNews: "Next",
-    forumGoals: "Forum Goals",
-    forumObjectives: "Forum Objectives",
-    coreObjectives: "Core Objectives",
-    programTracks: "Program Tracks",
-    keynoteSpeakers: "Keynote Speakers",
+    aboutConference: "About Conference",
+    goalsTitle: "Goals",
+    goalsItems: [
+      "Integration of traditional medical systems of BRICS countries (Ayurveda, Siddha, Adyghe practices, traditional Chinese medicine) into modern healthcare.",
+      "Standardization and quality assurance in traditional and preventive medicine.",
+      "Development of international wellness and medical tourism.",
+      "Attracting investment into wellness center infrastructure.",
+      "Workforce training and scientific support for integrative medicine.",
+      "B2B interaction between natural products manufacturers, clinics, sanatoriums, and tour operators."
+    ],
     organizingCommittee: "Organizing Committee",
-    delegations: "Delegations by Country",
-    allCountries: "All BRICS Member Countries",
-    mediaSponsors: "Media Sponsors",
+    programTitle: "Program",
+    programLead:
+      "The program includes a plenary session, thematic panel discussions, B2B sessions for business, a round table on establishing the BRICS Network of Traditional Medicine Centers, and field sessions in specialized institutions of Kerala.",
+    participantsTitle: "Participants",
+    participantsText1:
+      "Representatives of national and regional authorities from BRICS countries, relevant ministries, heads and experts of clinics and sanatoriums, investors and developers, producers and distributors of natural and herbal products, professional associations, research institutes, and universities are invited to participate.",
+    participantsText2:
+      "The outcomes are planned to be included in India’s official BRICS 2026 chairmanship track and presented at ministerial meetings on healthcare and tourism.",
+    organizersTitle: "Organizers",
+    mediaSponsors: "Partners",
     mapTitle: "Forum Map Mockup",
     mapAlt: "Map mockup with India and a location marker",
     contacts: "Contacts",
@@ -115,41 +87,31 @@ const ui = {
     close: "Закрыть",
     langRu: "Русский",
     langEn: "English",
-    heroKicker: "II Форум БРИКС Индия",
-    heroIntro:
-      "Присоединяйтесь к международному диалогу по превентивной и традиционной медицине с участием стран БРИКС, экспертов, дипломатов и лидеров бизнеса.",
-    location: "Площадка",
-    learnMore: "Программа конференции",
+    heroCta:
+      "Вклад в будущее здоровья человечества начинается здесь. Присоединяйтесь!",
+    learnMore: "О конференции",
     officialPortal: "Официальный портал BRICS",
-    forumOverview: "Обзор форума",
-    conferenceSection: "Международная конференция",
-    conferenceAbout: "О конференции",
-    conferenceGoals: "Цели",
-    conferenceProgram: "Ключевые темы и программа",
-    conferenceOpportunities: "Возможности",
-    conferenceOrganizers: "Организаторы",
-    whenLabel: "Когда",
-    whereLabel: "Где",
-    formatLabel: "Формат",
-    latestNews: "Последние новости",
-    galleryTitle: "Фотоматериалы форума",
-    gallerySubtitle:
-      "Подборка визуальных материалов из папки проекта, использованных в дизайне и презентации сайта.",
-    profileCardTitle: "Рекомендуемый профиль",
-    profileCardText:
-      "Откройте отдельную страницу со структурированным CV и профессиональным опытом Chandy Oommen.",
-    profileButton: "Открыть CV Chandy Oommen",
-    prevNews: "Назад",
-    nextNews: "Вперед",
-    forumGoals: "Цели форума",
-    forumObjectives: "Задачи форума",
-    coreObjectives: "Ключевые задачи",
-    programTracks: "Тематические треки",
-    keynoteSpeakers: "Ключевые спикеры",
+    aboutConference: "О конференции",
+    goalsTitle: "Цели",
+    goalsItems: [
+      "интеграция традиционных медицинских систем стран БРИКС (аюрведа, сиддха, адыгские практики, традиционная китайская медицина) в современное здравоохранение;",
+      "стандартизация и обеспечение качества традиционной и превентивной медицины;",
+      "развитие международного wellness- и медицинского туризма;",
+      "привлечение инвестиций в инфраструктуру оздоровительных центров;",
+      "подготовка кадров и научное сопровождение интегративной медицины;",
+      "B2B-взаимодействие производителей натуральной продукции, клиник, санаториев и туроператоров."
+    ],
     organizingCommittee: "Оргкомитет",
-    delegations: "Делегации по странам",
-    allCountries: "Все страны БРИКС",
-    mediaSponsors: "Медиа-спонсоры",
+    programTitle: "Программа",
+    programLead:
+      "В программе – пленарное заседание, тематические панельные дискуссии, B2B-сессии для бизнеса, круглый стол по созданию Сети центров традиционной медицины БРИКС, а также выездные сессии в профильные учреждения Кералы.",
+    participantsTitle: "К участию приглашаются",
+    participantsText1:
+      "К участию приглашаются представители органов власти и региональных администраций стран БРИКС, профильных министерств, руководители и эксперты клиник и санаториев, инвесторы и девелоперы, производители и дистрибуторы натуральной и фитопродукции, представители профессиональных ассоциаций, научно-исследовательских институтов и университетов.",
+    participantsText2:
+      "Итоги мероприятия планируется включить в официальный трек председательства Индии в БРИКС в 2026 году и представить на профильных министерских встречах по здравоохранению и туризму.",
+    organizersTitle: "Организаторы",
+    mediaSponsors: "Партнеры",
     mapTitle: "Макет карты форума",
     mapAlt: "Макет карты с Индией и меткой локации",
     contacts: "Контакты",
@@ -177,41 +139,16 @@ export default function HomePage() {
   }, [locale]);
 
   const copy = ui[locale];
-
   const info = locale === "ru" ? forumInfoRu : forumInfo;
   const conference = locale === "ru" ? conferenceRu : conferenceEn;
-  const localizedPillars = locale === "ru" ? pillarsRu : pillars;
-  const localizedGoals = locale === "ru" ? goalsRu : goals;
-  const localizedTopics = locale === "ru" ? keyTopicsRu : keyTopics;
-  const localizedNews = locale === "ru" ? newsRu : news;
-  const localizedCountries = locale === "ru" ? bricsCountriesRu : bricsCountries;
   const localizedCommittee =
     locale === "ru" ? organizingCommitteeRu : organizingCommittee;
-  const localizedParticipants = locale === "ru" ? participantsRu : participants;
   const localizedVenues = locale === "ru" ? venuesRu : venues;
-
   const mainVenue = localizedVenues[0];
-  const galleryImages = [
-    "/img/IMG-20250916-WA0184.jpg",
-    "/img/IMG-20250916-WA0034.jpg",
-    "/img/IMG-20250916-WA0029.jpg",
-    "/img/IMG-20250916-WA0037.jpg",
-    "/img/IMG-20250916-WA0035.jpg",
-    "/img/IMG-20250916-WA0039.jpg",
-    "/img/IMG-20250916-WA0051.jpg",
-    "/img/IMG-20250916-WA0078.jpg",
-    "/img/IMG-20250916-WA0079.jpg",
-    "/img/IMG-20250916-WA0089.jpg",
-    "/img/IMG-20250916-WA0090.jpg",
-    "/img/IMG-20250916-WA0102.jpg.webp",
-    "/img/IMG-20250916-WA0104.jpg",
-    "/img/IMG-20250916-WA0107.jpg",
-    "/img/IMG-20250916-WA0186.jpg"
-  ];
 
   const heroMetaLine = useMemo(
-    () => `${copy.whenLabel}: ${conference.when} | ${copy.whereLabel}: ${conference.where}`,
-    [conference.when, conference.where, copy.whenLabel, copy.whereLabel]
+    () => `${conference.when}, ${conference.where}`,
+    [conference.when, conference.where]
   );
 
   return (
@@ -233,12 +170,11 @@ export default function HomePage() {
       <main>
         <section className="hero-banner" id="about">
           <div className="hero-content">
-            <p className="hero-kicker">{copy.conferenceSection}</p>
             <h1>{conference.title}</h1>
-            {conference.subtitle ? <p className="hero-subtitle">{conference.subtitle}</p> : null}
-            <p className="hero-intro">{copy.heroIntro}</p>
+            <p className="hero-subtitle">{conference.subtitle}</p>
             <p className="hero-location">{heroMetaLine}</p>
-            <div className="hero-actions" id="registration">
+            <p className="hero-intro hero-intro-strong">{copy.heroCta}</p>
+            <div className="hero-actions">
               <a href="#conference">{copy.learnMore}</a>
               <a href={info.officialWebsite} target="_blank" rel="noreferrer" className="ghost">
                 {copy.officialPortal}
@@ -249,186 +185,24 @@ export default function HomePage() {
           <ForumCountdown targetDate={info.eventStartIso} />
         </section>
 
-        <section className="section visual-section">
-          <article className="panel visual-head">
-            <h2>{copy.galleryTitle}</h2>
-            <p>{copy.gallerySubtitle}</p>
-          </article>
-
-          <div className="visual-grid">
-            {galleryImages.map((src) => (
-              <article key={src} className="visual-card">
-                <img src={src} alt="Forum visual" loading="lazy" />
-              </article>
-            ))}
-          </div>
-
-          <article className="panel profile-cta">
-            <h3>{copy.profileCardTitle}</h3>
-            <p>{copy.profileCardText}</p>
-            <Link href="/articles/cv-chandy-oommen">{copy.profileButton}</Link>
-          </article>
-        </section>
-
         <section className="section conference" id="conference">
           <article className="panel conference-intro">
-            {conference.subtitle ? (
-              <p className="conference-kicker">{conference.subtitle}</p>
-            ) : null}
-            <h2>{conference.title}</h2>
-            <p className="conference-invite">{conference.invite}</p>
-            <div className="conference-meta">
-              <div>
-                <span>{copy.whenLabel}</span>
-                <p>{conference.when}</p>
-              </div>
-              <div>
-                <span>{copy.whereLabel}</span>
-                <p>{conference.where}</p>
-              </div>
-              <div>
-                <span>{copy.formatLabel}</span>
-                <p>{conference.format}</p>
-              </div>
-            </div>
+            <h2>{copy.aboutConference}</h2>
+            {conference.about.map((item) => (
+              <p key={item}>{item}</p>
+            ))}
           </article>
+        </section>
 
-          <div className="conference-grid">
-            <article className="panel conference-block">
-              <h3>{copy.conferenceAbout}</h3>
-              {conference.about.map((item) => (
-                <p key={item}>{item}</p>
+        <section className="section">
+          <article className="panel conference-intro">
+            <h2>{copy.goalsTitle}</h2>
+            <ul>
+              {copy.goalsItems.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </article>
-
-            <article className="panel conference-block">
-              <h3>{copy.conferenceGoals}</h3>
-              <ul>
-                {conference.goals.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="panel conference-block">
-              <h3>{copy.conferenceProgram}</h3>
-              <ol>
-                {conference.program.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ol>
-            </article>
-
-            <article className="panel conference-block">
-              <h3>{copy.conferenceOpportunities}</h3>
-              <ul>
-                {conference.opportunities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <h3 className="conference-organizers-title">{copy.conferenceOrganizers}</h3>
-              <ul>
-                {conference.organizers.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section className="section story-grid" id="history">
-          <article className="story-card">
-            <h2>{copy.forumOverview}</h2>
-            <p>{info.article}</p>
-            <p>{info.article2}</p>
-            <p>{info.description}</p>
+            </ul>
           </article>
-
-          <aside className="panel">
-            <h2>{copy.latestNews}</h2>
-            <NewsCarousel
-              items={localizedNews}
-              prevLabel={copy.prevNews}
-              nextLabel={copy.nextNews}
-            />
-          </aside>
-        </section>
-
-        <section className="section pillars" id="program">
-          <h2>{copy.forumGoals}</h2>
-          <div className="pillars-grid">
-            {localizedPillars.map((pillar) => (
-              <article key={pillar.title} className="pillar-card">
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section objectives">
-          <h2>{copy.forumObjectives}</h2>
-          <div className="objectives-grid">
-            <article className="panel">
-              <h3>{copy.coreObjectives}</h3>
-              <ul>
-                {localizedGoals.map((goal) => (
-                  <li key={goal}>{goal}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="panel">
-              <h3>{copy.programTracks}</h3>
-              <ul>
-                {localizedTopics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section className="section speakers" id="speakers">
-          <h2>{copy.keynoteSpeakers}</h2>
-          <div className="speakers-grid">
-            {localizedParticipants.slice(0, 8).map((person) => (
-              <article key={`${person.country}-${person.delegate}`} className="speaker-card">
-                <div className="avatar-wrap">
-                  <Image
-                    src={person.photo}
-                    alt={`${person.delegate}, ${person.country}`}
-                    width={260}
-                    height={280}
-                  />
-                </div>
-                <p className="country">{person.country}</p>
-                <h3>{person.delegate}</h3>
-                <p>{person.role}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section participants" id="participants">
-          <h2>{copy.delegations}</h2>
-          <div className="participants-grid">
-            {localizedParticipants.map((person) => (
-              <article key={`${person.country}-${person.delegate}`} className="participant-card">
-                <div className="avatar-wrap">
-                  <Image
-                    src={person.photo}
-                    alt={`${person.delegate}, ${person.country}`}
-                    width={240}
-                    height={260}
-                  />
-                </div>
-                <h3>{person.delegate}</h3>
-                <p className="country">{person.country}</p>
-                <p>{person.role}</p>
-              </article>
-            ))}
-          </div>
         </section>
 
         <section className="section committee" id="committee">
@@ -446,23 +220,33 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section countries" id="countries">
-          <h2>{copy.allCountries}</h2>
-          <div className="flags-grid">
-            {localizedCountries.map((country) => (
-              <article key={country.code} className="flag-card">
-                <img
-                  src={`https://flagcdn.com/w160/${country.code}.png`}
-                  alt={`${country.name} flag`}
-                  loading="lazy"
-                />
-                <p>{country.name}</p>
-              </article>
-            ))}
-          </div>
+        <section className="section" id="program">
+          <article className="panel conference-intro">
+            <h2>{copy.programTitle}</h2>
+            <p>{copy.programLead}</p>
+          </article>
         </section>
 
-        <section className="section partners">
+        <section className="section">
+          <article className="panel conference-intro participation-text">
+            <h2>{copy.participantsTitle}</h2>
+            <p>{copy.participantsText1}</p>
+            <p>{copy.participantsText2}</p>
+          </article>
+        </section>
+
+        <section className="section" id="organizers">
+          <article className="panel conference-intro">
+            <h2>{copy.organizersTitle}</h2>
+            <ul>
+              {conference.organizers.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        </section>
+
+        <section className="section partners" id="partners">
           <h2>{copy.mediaSponsors}</h2>
           <div className="partners-strip">
             {sponsors.map((partner) => (
@@ -495,14 +279,6 @@ export default function HomePage() {
               <strong>{mainVenue.name}</strong>
               <span>{mainVenue.city}</span>
             </div>
-          </div>
-          <div className="map-places">
-            <article className="map-place">
-              <strong>
-                {mainVenue.city}: {mainVenue.name}
-              </strong>
-              <p>{mainVenue.address}</p>
-            </article>
           </div>
         </div>
 

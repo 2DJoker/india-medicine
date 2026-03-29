@@ -23,11 +23,21 @@ function calculateDiff(targetDate: string): TimerValues {
 }
 
 export function ForumCountdown({ targetDate }: { targetDate: string }) {
-  const [timer, setTimer] = useState<TimerValues>(() => calculateDiff(targetDate));
+  const [timer, setTimer] = useState<TimerValues>({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0
+  });
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const updateTimer = () => {
       setTimer(calculateDiff(targetDate));
+    };
+
+    updateTimer();
+    const interval = setInterval(() => {
+      updateTimer();
     }, 1000);
 
     return () => clearInterval(interval);
